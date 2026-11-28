@@ -14,6 +14,26 @@ x-app-common: &app_common
   volumes:
     - .bash_history:/home/kujira/.bash_history
     - ../:/home/kujira/workspace/${REPO_NAME:?REPO_NAME is required}
+    - type: bind
+      source: ${HOST_CODEX_HOME:-${CODEX_HOME:-${HOME}/.codex}}
+      target: /home/${USER_NAME:-kujira}/.codex
+      bind:
+        create_host_path: false
+    - type: bind
+      source: ${HOST_CLAUDE_HOME:-${HOME}/.claude}
+      target: /home/${USER_NAME:-kujira}/.claude
+      bind:
+        create_host_path: false
+    - type: bind
+      source: ${HOST_CLAUDE_STATE_FILE:-${HOME}/.claude.json}
+      target: /home/${USER_NAME:-kujira}/.claude.json
+      bind:
+        create_host_path: false
+    - type: bind
+      source: ${HOST_ANTIGRAVITY_HOME:-${HOME}/.gemini}
+      target: /home/${USER_NAME:-kujira}/.gemini
+      bind:
+        create_host_path: false
   tty: true
   stdin_open: true
   network_mode: "host"

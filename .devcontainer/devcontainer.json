@@ -18,8 +18,12 @@
             "installOhMyZsh": true,
             "upgradePackages": false,
             "username": "kujira"
-        }
+        },
+        "ghcr.io/devcontainers/features/github-cli:1": {}
     },
+    "mounts": [
+        "source=${localEnv:HOME}/.config/gh,target=/home/kujira/.config/gh,type=bind"
+    ],
     "customizations": {
         "vscode": {
             "extensions": [
