@@ -27,6 +27,8 @@ RUN --mount=type=cache,target=/var/cache/apt \
         nano \
         sudo \
         gosu \
+        # Time zone data (required for TZ to take effect)
+        tzdata \
         # shell linting and formatting tools
         shellcheck \
         shfmt \
