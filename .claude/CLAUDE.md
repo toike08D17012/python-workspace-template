@@ -4,6 +4,6 @@
 
 ## Claude Code
 
-- Use plan mode for large, risky, or cross-cutting changes.
+- Follow the task execution and decision policy defined in AGENTS.md.
 - Use repository-provided skills or subagents when they match the task.
-- Keep Claude-specific rules in `.claude/rules/` when they are path-specific or too detailed for `AGENTS.md`.
+- Keep Claude-specific, path-scoped instructions in `.claude/rules/`.

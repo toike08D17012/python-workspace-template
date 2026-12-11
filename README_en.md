@@ -7,7 +7,7 @@ description: Python development template with Dev Container, uv, Ruff, and Mypy
 
 [日本語](README.md) | English
 
-A template repository for Python projects. It provides a development environment based on Dev Container and `uv`, wrappers for Ruff, Mypy, and pytest, and shared Coding Agent assets for GitHub Copilot, Codex, and Claude Code.
+A template repository for Python projects. It provides a development environment based on Dev Container and `uv`, wrappers for Ruff, Mypy, and pytest, and shared Coding Agent assets for Codex and Claude Code.
 
 ## 1. Initial customization
 
@@ -17,6 +17,7 @@ When creating a project from this template, update these items first:
 - The directory name `src/python_workspace_template/` (for example, `src/<repository_name>/`)
 - `image`, `volumes`, and `working_dir` in `docker/docker-compose.yml`
 - `name` and `workspaceFolder` in `.devcontainer/devcontainer.json`
+  - `workspaceFolder` is a hard-coded absolute path (no environment variables). Right after cloning, change `/home/kujira/workspace/python-workspace-template` to `/home/kujira/workspace/<repository_name>`, where `<repository_name>` is the cloned directory name.
 
 ## 2. Features
 
@@ -32,7 +33,7 @@ When creating a project from this template, update these items first:
 
 ### 3.1 Distribute Coding Agent assets
 
-Expand the shared files in `agent-source/` into a target repository:
+In a checkout of [Dev Agent Kit](https://github.com/toike08D17012/dev-agent-kit), run `uv sync` and specify the destination repository.
 
 ```bash
 uv run dev-agent-kit --target-dir /path/to/repository
@@ -44,7 +45,7 @@ By default, the command generates files for GitHub Copilot, Codex, and Claude Co
 uv run dev-agent-kit --target-dir /path/to/repository --force
 ```
 
-Use `--disable-copilot`, `--disable-codex`, or `--disable-claude-code` to disable an individual target. `AGENTS.md` and `.agents/instructions/*.md` are always generated. When GitHub Copilot or Codex is enabled, `.agents/skills/` is generated as well. The command does not generate `.github/copilot-instructions.md` or `.github/skills/`.
+Use `--disable-copilot`, `--disable-codex`, or `--disable-claude-code` to disable an individual target. `AGENTS.md` and `.agents/instructions/*.md` are always generated. When any tool is enabled, the kit also generates `.agents/skills/` and `.agents/agents/`. The command does not generate `.github/copilot-instructions.md` or `.github/skills/`.
 
 ### 3.2 Start the Dev Container
 
@@ -85,21 +86,18 @@ These are examples of project-wide checks. For routine small changes, pass a spe
 
 Do not add `--fix` or run a writing formatter for a verification-only request. Use Ruff's `--unsafe-fixes` only with explicit authorization.
 
-The wrappers are designed to use `./docker/run-docker.sh` when called from the host, and the current environment when called inside the Dev Container / project container. **They do not silently fall back to Python tools installed on the host.** Do not wrap the dedicated scripts in another Docker wrapper call.
+The scripts run tools directly from PATH in the current environment. To run them on the host, install the project development dependencies, `shfmt`, and `shellcheck` in that environment.
 
-## 5. Run arbitrary commands in Docker
+## 5. Open a Docker shell
 
-`docker/docker-compose.yml` is a single Compose file with GPU configuration under the `gpu` profile. `docker/run-docker.sh` checks `nvidia-smi` and selects the `app-gpu` service when an NVIDIA GPU is available, or `app` otherwise. Let the wrapper handle CPU/GPU selection and UID/GID mapping.
+`docker/docker-compose.yml` is a single Compose file with GPU configuration under the `gpu` profile. `docker/run-docker.sh` checks `nvidia-smi` and selects the `app-gpu` service when an NVIDIA GPU is available, or `app` otherwise. Pass `--match-host-ids` to match the container account to the host UID and GID.
 
 ```bash
 # Start the default shell
 ./docker/run-docker.sh
-
-# Run a project command
-./docker/run-docker.sh python -m package.module
 ```
 
-For normal use, prefer the wrapper over direct `docker compose run ...` commands. For tests, lint, and type checking, prefer the dedicated wrappers in the preceding section.
+To work in the container, run the commands from the previous section in the shell you opened.
 
 ## 6. Switch the Docker base image
 
@@ -122,20 +120,19 @@ When the distributed Skills are installed, their responsibilities are separated 
 | `repository-overview` | Create a repository map and refresh it when relevant changes occur |
 | `targeted-repository-research` | Investigate a specific feature or change impact within the necessary scope |
 | `implementation-plan` | Document an implementation approach and a minimal validation plan |
-| `run-in-docker` | Run arbitrary project commands through the Docker wrapper |
 | `run-ruff-check` / `run-ruff-format` | Verify lint/formatting or apply authorized automatic changes |
 | `run-mypy` / `run-pytest` | Run type checks and tests through dedicated wrappers |
 
-For code changes, the intended workflow is to reuse existing research, have a human review the plan before implementation, and run the checks justified by that plan. Each Skill should stop after the required scope passes rather than repeating project-wide validation without a reason.
+For code changes, reuse relevant research and use `design-alignment` when the conditions in `AGENTS.md` apply. Each Skill should stop after the required scope passes rather than repeating project-wide validation without a reason.
 
 ## 8. Main directories
 
 | Path | Purpose |
 | --- | --- |
-| `agent-source/` | Source of shared Coding Agent assets |
 | `AGENTS.md` | Generated shared Coding Agent guidelines |
 | `.agents/instructions/` | Generated language-specific and task-specific instructions |
-| `.agents/skills/` | Generated Skills when the relevant hosts are enabled |
+| `.agents/skills/` | Canonical Skills (`.claude/skills` is a symlink to this directory) |
+| `.agents/agents/` | Canonical subagent definitions (`.claude/agents` is a symlink; `.codex/agents/*.toml` is generated by `scripts/coding-agents/generate_codex_agents.py` and checked by pre-commit) |
 | `.devcontainer/` | VS Code Dev Container configuration |
 | `docker/` | Dockerfile, Compose, and command wrapper |
 | `scripts/pre-commit/` | Quality-check wrappers |

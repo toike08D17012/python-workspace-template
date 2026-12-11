@@ -63,13 +63,16 @@ wandb/
 mlruns/
 
 # === Project Specific (Data/Models often ignored) ===
-data/
-models/
-outputs/
-logs/
+/data/
+/models/
+/outputs/
+/logs/
 
 # === Generated file by development pipeline
 .devcontainer/docker-compose.generated.yml
 .devcontainer/devcontainer-lock.json
 
 .bash_history
+
+# === Agent Reports ===
+/docs/agent-reports/

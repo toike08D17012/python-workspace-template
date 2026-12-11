@@ -44,3 +44,12 @@ repos:
         require_serial: true
         language: system
         types: [shell]
+
+      # ----------------------------------------------
+      # Coding agents
+      - id: codex-agents
+        name: codex agents up to date
+        entry: python3 scripts/coding-agents/generate_codex_agents.py --check
+        language: system
+        pass_filenames: false
+        files: ^(\.agents/agents/|\.codex/agents/|scripts/coding-agents/)

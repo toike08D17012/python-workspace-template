@@ -12,9 +12,9 @@ Use this skill for pytest execution, failure investigation, and test verificatio
 
 - From the repository root, run `./scripts/pre-commit/pytest.sh [PYTEST_ARGS ...]`. Never invoke `pytest`, `python -m pytest`, or Docker Compose directly for this purpose unless the user explicitly requests another execution method.
 - Preserve user-supplied targets and options. Do not silently broaden or replace the requested scope.
-- The wrapper selects Docker execution on the host and direct execution inside the project container/devcontainer. Do not wrap it again in `./docker/run-docker.sh`.
+- The wrapper uses the tool available on PATH in the current environment.
 - Check the wrapper exists only when needed. If it lacks executable permission, use `bash ./scripts/pre-commit/pytest.sh [PYTEST_ARGS ...]` rather than changing repository permissions.
-- If the wrapper or Docker is unavailable, distinguish the environment failure from a test failure. Do not silently fall back to host pytest.
+- If the wrapper or pytest is unavailable, distinguish the environment failure from a test failure.
 
 ## Verification budget
 

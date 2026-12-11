@@ -48,15 +48,48 @@ Do not edit instruction files unless explicitly requested.
 - Prefer the standard library, existing dependencies, and repository-defined workflows.
 - When dependencies change, update the appropriate project configuration.
 
-## 6. Plan-First Workflow
+## 6. Task Execution and Decision Policy
 
-Use the `implementation-plan` skill for non-trivial repository changes that may affect source code, tests, configuration, scripts, CI, dependencies, packaging, public APIs, runtime behavior, or validation behavior.
+- Default to autonomous execution. Inspect relevant
+  context, plan as needed, implement, and validate.
+- Scale planning effort to uncertainty, risk, and
+  complexity. Use internal task tracking when useful.
+- Do not require user approval solely because a task
+  is complex or spans multiple files.
+- Make reasonable, reversible implementation
+  decisions independently.
 
-After creating an implementation plan, stop and wait for user approval before implementation.
+### Human Alignment
 
-Markdown-only changes do not require a separate implementation plan.
+Use the `design-alignment` skill before implementation
+when any of the following applies:
 
-If a task includes both Markdown changes and non-Markdown repository changes, apply the plan-first workflow to the non-Markdown change. The Markdown updates may be included in that plan.
+- The goal, scope, or expected behavior is materially
+  ambiguous.
+- Multiple viable approaches have significantly
+  different architectural or behavioral trade-offs.
+- The change introduces a major architectural decision
+  or a breaking external contract not already approved.
+- The change involves destructive operations,
+  irreversible migrations, or significant external risk.
+
+Do not request approval for decisions already settled
+by the user's request or established repository design.
+
+If a material unresolved decision emerges during
+implementation, pause the affected work and resolve it
+with the user.
+
+### Planning Artifacts
+
+- Do not create standalone implementation plan files
+  by default.
+- Keep implementation details and task tracking
+  internal unless the user requests them.
+- Persist plans only when explicitly requested or
+  needed for multi-session work, agent handoffs, or
+  long-running tasks.
+- Treat plans as adaptive rather than fixed.
 
 ## 7. Validation
 
@@ -72,6 +105,20 @@ Expand to broader checks when the change affects shared APIs, multiple modules, 
 Do not repeat an identical successful check unless relevant files or configuration changed afterward, or the earlier run did not cover the final state.
 
 If checks cannot be run or are not relevant, explain why. In the final response, state which checks were run and which relevant checks were skipped.
+
+### Implementation Review
+
+- Perform a proportionate self-review before
+  reporting completion.
+- Use the `implementation-review` skill when
+  substantive changes warrant semantic review
+  beyond automated validation.
+- Prefer independent reviewer subagents for
+  high-risk or correctness-sensitive changes.
+- Resolve confirmed findings autonomously and
+  re-run relevant validation.
+- Escalate only material decisions outside the
+  agreed scope.
 
 ## 8. Security and Secrets
 

@@ -12,7 +12,7 @@ Use this skill for mypy execution, type-check verification, or investigation of 
 
 - Run from the repository root through `./scripts/pre-commit/mypy.sh [MYPY_ARGS ...]`.
 - Preserve user-supplied arguments, targets, and scope exactly. Do not silently expand a file check into a project-wide check or weaken configured semantics.
-- The wrapper selects execution through `./docker/run-docker.sh` on the host or within the current project container, as implemented by the wrapper. Do not add another Docker invocation or bypass the wrapper.
+- The wrapper uses the tool available on PATH in the current environment.
 - If the user specifies no target, use the wrapper's default behavior; do not assume which targets it checks without inspecting its implementation when that distinction matters.
 - Do not run `mypy`, `python -m mypy`, or `docker compose ... mypy` directly unless the user explicitly requests a different execution method.
 

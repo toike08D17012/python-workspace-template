@@ -12,7 +12,7 @@ Run Ruff through the repository wrapper from the repository root:
 ./scripts/pre-commit/ruff-format.sh [RUFF_FORMAT_ARGS ...]
 ```
 
-Do not invoke `ruff format`, `python -m ruff format`, or Docker Compose directly. The wrapper handles host/Docker and container/devcontainer execution. Preserve user-specified targets and options; do not silently broaden their scope.
+Do not invoke `ruff format`, `python -m ruff format`, or Docker Compose directly. The wrapper uses the tool available on PATH in the current environment. Preserve user-specified targets and options; do not silently broaden their scope.
 
 ## Choose the mode and scope
 
@@ -37,4 +37,4 @@ Examples:
 3. On failure, distinguish a formatting difference (`--check`) from syntax, configuration, or environment errors. Apply only a focused authorized fix, then rerun the smallest relevant scope. Recheck the originally requested scope when needed to support the final result.
 4. Stop after the required scope passes; rerun only if relevant Python files or Ruff configuration subsequently change.
 
-Report the exact command, passed/failed result, important output, and changed files when formatting applied (using wrapper output or a focused `git diff`). If the wrapper or Docker environment fails, report that separately from Ruff findings. Do not fall back to direct host execution without user permission.
+Report the exact command, passed/failed result, important output, and changed files when formatting applied (using wrapper output or a focused `git diff`). If the wrapper or tool environment fails, report that separately from Ruff findings.

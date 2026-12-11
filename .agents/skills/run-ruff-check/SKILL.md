@@ -14,7 +14,7 @@ Run from the repository root through the wrapper, never directly through host Ru
 ./scripts/pre-commit/ruff-check.sh [RUFF_CHECK_ARGS ...]
 ```
 
-The wrapper selects the appropriate host/Docker/devcontainer execution path. Do not wrap it again with `docker/run-docker.sh`. If the script is not executable, invoke it with `bash ./scripts/pre-commit/ruff-check.sh ...` rather than modifying permissions. If it is missing or fails before Ruff starts, report the environment issue separately; do not silently fall back to direct Ruff execution.
+The wrapper uses the tool available on PATH in the current environment. If the script is not executable, invoke it with `bash ./scripts/pre-commit/ruff-check.sh ...` rather than modifying permissions. If it is missing or fails before Ruff starts, report the environment issue separately; do not silently fall back to direct Ruff execution.
 
 Preserve all user-specified targets and options. Do not silently broaden the scope or add `--fix` to an explicitly read-only request.
 
