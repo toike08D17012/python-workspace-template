@@ -36,6 +36,7 @@ RUN --mount=type=cache,target=/var/cache/apt \
 
 ENV TZ=Asia/Tokyo
 
+# Create a non-root user and group with specified UID and GID
 ARG USER_UID
 ARG USER_GID
 ARG USER_NAME
@@ -53,6 +54,7 @@ RUN userdel -r ubuntu 2>/dev/null || true \
 
 RUN chown -R ${USER_UID}:${USER_GID} /home
 
+# Set up Python environment using uv
 USER ${USER_NAME}
 ARG REPO_NAME
 ENV WORK_DIR=${HOME}/workspace/${REPO_NAME}
@@ -75,4 +77,5 @@ CMD ["bash"]
 
 USER root
 COPY --chmod=755 docker/entrypoint.sh /entrypoint.sh
+COPY --chmod=755 docker/update-user-ids.sh /usr/local/sbin/update-user-ids
 ENTRYPOINT ["/entrypoint.sh"]

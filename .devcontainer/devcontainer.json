@@ -6,11 +6,12 @@
     ],
     "initializeCommand": "bash .devcontainer/init-env.sh && bash .devcontainer/init-gpu.sh",
     "service": "app",
-    "workspaceFolder": "/home/kujira/workspace/${localEnv:REPO_NAME}",
+    // The path to the folder where your code is located relative to the root of the repository.
+    "workspaceFolder": "/home/kujira/workspace/python-workspace-template",
     "shutdownAction": "stopCompose",
     "remoteUser": "kujira",
     "updateRemoteUserUID": true,
-    "postCreateCommand": "uv sync --frozen && scripts/environments/install-githooks.sh",
+    "postCreateCommand": "uv sync --frozen",
     "features": {
         "ghcr.io/devcontainers/features/common-utils:2": {
             "installZsh": true,
@@ -27,27 +28,30 @@
     "customizations": {
         "vscode": {
             "extensions": [
-                "charliermarsh.ruff",
+                // Git
                 "codezombiech.gitignore",
-                "openai.chatgpt",
-                "DavidAnson.vscode-markdownlint",
-                "donjayamanne.githistory",
-                "donjayamanne.vscode-default-python-kernel",
                 "eamodio.gitlens",
-                "github.copilot-chat",
-                "grapecity.gc-excelviewer",
-                "Gruntfuggly.todo-tree",
-                "ionutvmi.path-autocomplete",
-                "ise-hve-essentials.hve-core-all",
-                "mecatroner.rainbow-csv",
+                // Python
+                "charliermarsh.ruff",
+                "ms-toolsai.jupyter",
                 "ms-python.mypy-type-checker",
                 "ms-python.python",
-                "ms-toolsai.jupyter",
                 "njpwerner.autodocstring",
-                "redhadt.vscode-yaml",
+                // Coding Agents
+                "anthropic.claude-code",
+                "openai.chatgpt",
+                // Markdown
+                "DavidAnson.vscode-markdownlint",
+                // Shell
+                "timonwong.shellcheck",
+                // Utils
+                "Gruntfuggly.todo-tree",
+                "ionutvmi.path-autocomplete",
+                "mechatroner.rainbow-csv",
+                "redhat.vscode-yaml",
                 "streetsidesoftware.code-spell-checker",
-                "tamasfe.even-better-toml",
-                "timonwong.shellcheck"
+                "tamasfe.even-better-toml"
+
             ],
             "settings": {
                 "autoDocstring.docstringFormat": "google",

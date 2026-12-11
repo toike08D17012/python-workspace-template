@@ -5,17 +5,19 @@ set -euo pipefail
 usage() {
     cat <<'EOF'
 Usage:
-  ./docker/run-docker.sh [COMMAND ...]
+  ./docker/run-docker.sh [--match-host-ids] [COMMAND ...]
   ./docker/run-docker.sh -h | --help
 
 Description:
   Runs the project container with automatic CPU/GPU switching.
   If NVIDIA GPU is available, it runs app-gpu with --profile gpu.
   Otherwise, it runs app.
+  --match-host-ids  Match the container user to the local UID and GID.
 
 Examples:
   ./docker/run-docker.sh
   ./docker/run-docker.sh pytest -q
+  ./docker/run-docker.sh --match-host-ids pytest -q
 EOF
 }
 
@@ -25,6 +27,15 @@ main() {
     if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
         usage
         exit 0
+    fi
+
+    local match_host_ids=false
+    if [[ "${1:-}" == "--match-host-ids" ]]; then
+        match_host_ids=true
+        shift
+    fi
+    if [[ "${1:-}" == "--" ]]; then
+        shift
     fi
 
     # shellcheck source=docker/common.sh
@@ -71,14 +82,11 @@ main() {
         ./build-docker.sh
     fi
 
-    docker_compose_cmd+=(
-        run
-        --rm
-        -e "NEW_UID=$(id -u)"
-        -e "NEW_GID=$(id -g)"
-        "${service_name}"
-        "${command[@]}"
-    )
+    docker_compose_cmd+=(run --rm)
+    if [[ "${match_host_ids}" == true ]]; then
+        docker_compose_cmd+=(-e "NEW_UID=$(id -u)" -e "NEW_GID=$(id -g)")
+    fi
+    docker_compose_cmd+=("${service_name}" "${command[@]}")
 
     "${docker_compose_cmd[@]}"
 }

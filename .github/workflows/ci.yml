@@ -170,7 +170,7 @@ jobs:
             -v "$PWD:/workspace" \
             -w /workspace \
             "${{ steps.image.outputs.local_dev_image }}" \
-            uv run --locked ruff check
+            ruff check
 
       - name: Ruff format check
         run: |
@@ -183,7 +183,7 @@ jobs:
             -v "$PWD:/workspace" \
             -w /workspace \
             "${{ steps.image.outputs.local_dev_image }}" \
-            uv run --locked ruff format --check
+            ruff format --check
 
       - name: Mypy
         run: |
@@ -196,7 +196,7 @@ jobs:
             -v "$PWD:/workspace" \
             -w /workspace \
             "${{ steps.image.outputs.local_dev_image }}" \
-            uv run --locked mypy
+            mypy
 
       - name: Pytest
         run: |
@@ -208,4 +208,4 @@ jobs:
             -v "$PWD:/workspace" \
             -w /workspace \
             "${{ steps.image.outputs.local_dev_image }}" \
-            uv run --locked pytest -o cache_dir=/tmp/pytest-cache
+            bash -c 'uv sync --locked && exec pytest -o cache_dir=/tmp/pytest-cache'

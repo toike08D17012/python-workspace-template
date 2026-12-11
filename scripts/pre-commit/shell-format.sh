@@ -51,12 +51,7 @@ main() {
     # Move to the project root directory.
     cd "${hook_dir}/../.."
 
-    if ! command -v docker >/dev/null 2>&1; then
-        run_shell_format "$@"
-        return
-    fi
-
-    exec ./docker/run-docker.sh ./scripts/pre-commit/shell-format.sh "$@"
+    run_shell_format "$@"
 }
 
 main "$@"
