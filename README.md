@@ -27,25 +27,13 @@ Python プロジェクト向けのテンプレートリポジトリです。Dev 
 - **型チェック:** Mypy
 - **テスト:** pytest
 - **機械学習:** CPU / CUDA 用 PyTorch の動的インストール設定
-- **Coding Agent:** 共通の指示・Skills・Agents をホスト別の配置先に配布する CLI
+- **Coding Agent:** リポジトリで管理する共通の指示・スキル・サブエージェント定義
 
 ## 3. 使い始める
 
-### 3.1 Coding Agent 用ファイルの配布
+### 3.1 Coding Agent の設定
 
-[Dev Agent Kit](https://github.com/toike08D17012/dev-agent-kit) のクローンで `uv sync` を実行し、配布先を指定します。
-
-```bash
-uv run dev-agent-kit --target-dir /path/to/repository
-```
-
-既定では Codex と Claude Code 向けのファイルを生成します。既存の出力先に異なる内容のファイルがある場合は失敗するため、上書きが必要な場合だけ `--force` を指定してください。
-
-```bash
-uv run dev-agent-kit --target-dir /path/to/repository --force
-```
-
-`--disable-codex`、`--disable-claude-code` で各出力先を無効にできます。`AGENTS.md` と `.agents/instructions/*.md` は常に生成され、いずれかのツールが有効なら `.agents/skills/` と `.agents/agents/` も生成されます。
+このリポジトリの共通指示は [AGENTS.md](AGENTS.md)、スキルは [`.agents/skills/`](.agents/skills/) にあります。Claude Code は [`.claude/CLAUDE.md`](.claude/CLAUDE.md) から共通指示を読み込み、`.claude/skills` のシンボリックリンク経由で同じスキルを参照します。このリポジトリで作業するための配布コマンドは不要です。
 
 ### 3.2 Dev Container の起動
 
@@ -113,24 +101,27 @@ FROM nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04
 
 ## 7. Coding Agent の作業フロー
 
-配布した Skills を使用する場合、役割を次のように分けることで重複調査や過剰検証を抑えられます。
+依頼に応じて、次のスキルを使います。
 
 | Skill | 役割 |
 | --- | --- |
-| `repository-overview` | リポジトリ全体の地図を作成し、必要に応じて差分更新する |
-| `targeted-repository-research` | 特定機能や変更影響を必要な範囲だけ調査する |
-| `implementation-plan` | 実装方針と最小限の検証計画を文書化する |
-| `run-ruff-check` / `run-ruff-format` | lint・整形の確認、または許可された自動修正を行う |
-| `run-mypy` / `run-pytest` | 型チェック・テストを専用ラッパー経由で実行する |
+| `repository-research` | 特定の疑問を根拠とともに調査するか、リポジトリ全体の概要を作成・更新する |
+| `implementation-plan` | 根拠に基づき、変更箇所・実装順序・検証方法を整理する |
+| `implementation-review` | 実装を要件に照らし、回帰やテストの不足を確認する |
+| `verify-changes` | 依頼や変更範囲に応じて、リポジトリのラッパーで検証する |
 
-コード変更時は必要な調査を再利用し、`AGENTS.md` が定める条件に該当する場合に `design-alignment` を使います。各 Skill は、指定範囲のチェックが十分に成功した時点で停止し、理由なく全体検証を繰り返しません。
+通常の実装依頼では、必要な調査・計画・実装・検証を続けて進めます。スコープや互換性など、ユーザーの判断が必要な重要事項が未解決の場合に確認します。
+
+調査、計画、レビューだけを依頼した場合は、その結果を返します。計画は通常会話内で共有し、依頼された場合や引き継ぎに必要な場合にファイルへ保存します。検証は変更に直接関係する範囲から始め、共有 API や CI などへの影響に応じて広げます。
+
+独立した調査が役立つ場合は `repository-investigator` に、重要な変更や計画の独立レビューには `code-reviewer` に委譲できます。どちらも読み取り専用です。調査結果の取りまとめと修正は、作業を依頼されたエージェントが担当します。
 
 ## 8. 主なディレクトリ
 
 | パス | 用途 |
 | --- | --- |
-| `AGENTS.md` | 生成される共通の Coding Agent 向けガイドライン |
-| `.agents/instructions/` | 生成される言語別・用途別の指示 |
+| `AGENTS.md` | 共通の Coding Agent 向けガイドライン |
+| `.agents/instructions/` | 言語別・用途別の指示 |
 | `.agents/skills/` | Skills の正本（`.claude/skills` はこの場所へのシンボリックリンク） |
 | `.agents/agents/` | Subagent 定義の正本（`.claude/agents` はシンボリックリンク、`.codex/agents/*.toml` は `scripts/coding-agents/generate_codex_agents.py` で生成し pre-commit で差分を検査） |
 | `.devcontainer/` | VS Code Dev Container 設定 |

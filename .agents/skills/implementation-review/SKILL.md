@@ -1,87 +1,12 @@
 ---
 name: implementation-review
-description: >
-  Review completed implementations against user
-  requirements, architectural constraints, and
-  correctness expectations. Use after substantive
-  changes where semantic review adds value beyond
-  automated validation.
+description: Review an implementation against requirements, existing behavior, and test coverage. Use for explicit review requests or after substantive changes where semantic review adds value beyond automated checks.
 ---
 
 # Implementation Review
 
-## Objective
-
-Ensure that the implementation satisfies the user's
-intent and maintains repository quality.
-
-Prioritize substantive issues over stylistic preferences.
-
-## 1. Establish review context
-
-Identify:
-
-- Original requirements and success criteria.
-- Agreed design decisions and constraints.
-- Relevant changes and affected behavior.
-- Existing validation results.
-
-Do not require a standalone implementation plan.
-
-## 2. Select review depth
-
-Use self-review for localized, low-risk changes.
-
-Use an independent reviewer subagent when changes
-involve significant behavioral, architectural,
-correctness, or operational risks.
-
-If no reviewer subagent is available, perform the
-review directly.
-
-## 3. Review the implementation
-
-Evaluate:
-
-- Requirement coverage and correctness.
-- Architectural consistency.
-- Bugs, regressions, and edge cases.
-- Unnecessary complexity and duplication.
-- Adequacy and correctness of tests.
-- Security and data integrity where relevant.
-
-Focus on actionable findings supported by evidence.
-
-Do not duplicate checks already covered by automated
-validation unless their results are questionable.
-
-## 4. Resolve findings
-
-- Evaluate each finding independently.
-- Fix confirmed issues within the agreed scope.
-- Do not blindly apply reviewer suggestions.
-- Avoid unrelated refactoring and speculative changes.
-- Escalate only unresolved material design decisions
-  to the user.
-
-## 5. Revalidate
-
-Run relevant validation after corrections.
-
-Repeat the review only when substantive corrections
-or unresolved risks justify another pass.
-
-Do not continue reviewing solely to achieve a
-finding-free report.
-
-## 6. Report completion
-
-Summarize:
-
-- Implemented behavior.
-- Validation performed.
-- Significant issues found and resolved.
-- Remaining risks or limitations.
-
-Do not create a standalone review report unless
-explicitly requested.
+1. Self-review localized changes before reporting completion. Read the requirements, relevant diff and callers, and available validation results. Use prior design decisions when available.
+2. Check requirement coverage, correctness, regressions, edge cases, and test adequacy. Consider security, data integrity, and compatibility where the change touches them.
+3. Prefer independent review by `code-reviewer` or another available reviewer for consequential risks. Supply the base or working-tree scope, relevant paths, and the requirements. A reviewer with Git access can fetch the diff in that scope; provide it separately when Git access is unavailable. Ask for concrete evidence. Verify findings before acting on them.
+4. For review-only requests, report actionable findings in severity order with file and line, evidence, and impact. State when no substantive findings were found and report consequential verification gaps.
+5. When implementation or fixes are authorized, correct confirmed findings in scope and rerun the affected checks. Report the resulting behavior, verification, and material limitations.

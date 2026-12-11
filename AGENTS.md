@@ -61,64 +61,27 @@ Do not edit instruction files unless explicitly requested.
 
 ### Human Alignment
 
-Use the `design-alignment` skill before implementation
-when any of the following applies:
+Clarify decisions that materially affect scope, expected behavior,
+architecture, external compatibility, data integrity, or reversibility
+when the request and existing design leave them unresolved.
 
-- The goal, scope, or expected behavior is materially
-  ambiguous.
-- Multiple viable approaches have significantly
-  different architectural or behavioral trade-offs.
-- The change introduces a major architectural decision
-  or a breaking external contract not already approved.
-- The change involves destructive operations,
-  irreversible migrations, or significant external risk.
-
-Do not request approval for decisions already settled
-by the user's request or established repository design.
-
-If a material unresolved decision emerges during
-implementation, pause the affected work and resolve it
-with the user.
+Explain the decision, recommend an approach, and present alternatives
+when their trade-offs matter. Pause only the affected work while waiting
+for a necessary decision. Continue autonomously once it is resolved.
 
 ### Planning Artifacts
 
-- Do not create standalone implementation plan files
-  by default.
-- Keep implementation details and task tracking
-  internal unless the user requests them.
-- Persist plans only when explicitly requested or
-  needed for multi-session work, agent handoffs, or
-  long-running tasks.
-- Treat plans as adaptive rather than fixed.
+Use `implementation-plan` when the plan is a deliverable or a substantial
+change needs an executable handoff plan.
 
 ## 7. Validation
 
-After editing, run the smallest checks that directly cover the changed behavior and files.
-Match validation effort to the change's scope and failure risk, and state why the selected checks are sufficient.
-
-Expand to broader checks when the change affects shared APIs, multiple modules, project configuration, build or distribution behavior, security-sensitive code, or another high-risk boundary. The repository-wide check remains available for broad or high-risk changes:
-
-```bash
-./scripts/pre-commit/checks.sh
-```
-
-Do not repeat an identical successful check unless relevant files or configuration changed afterward, or the earlier run did not cover the final state.
-
-If checks cannot be run or are not relevant, explain why. In the final response, state which checks were run and which relevant checks were skipped.
+Use `verify-changes` after edits and for explicit validation requests.
 
 ### Implementation Review
 
-- Perform a proportionate self-review before
-  reporting completion.
-- Use the `implementation-review` skill when
-  substantive changes warrant semantic review
-  beyond automated validation.
-- Prefer independent reviewer subagents for
-  high-risk or correctness-sensitive changes.
-- Resolve confirmed findings autonomously and
-  re-run relevant validation.
-- Escalate only material decisions outside the
-  agreed scope.
+Use `implementation-review` for explicit review requests and after
+substantive changes that warrant semantic review.
 
 ## 8. Security and Secrets
 
