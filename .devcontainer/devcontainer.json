@@ -6,6 +6,7 @@
     ],
     "initializeCommand": "bash .devcontainer/init-env.sh && bash .devcontainer/init-gpu.sh",
     "service": "app",
+    "securityOpt": ["seccomp=unconfined"],
     // The path to the folder where your code is located relative to the root of the repository.
     "workspaceFolder": "/home/kujira/workspace/python-workspace-template",
     "shutdownAction": "stopCompose",
