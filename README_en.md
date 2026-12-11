@@ -39,13 +39,13 @@ In a checkout of [Dev Agent Kit](https://github.com/toike08D17012/dev-agent-kit)
 uv run dev-agent-kit --target-dir /path/to/repository
 ```
 
-By default, the command generates files for GitHub Copilot, Codex, and Claude Code. It fails if an existing destination file has different contents. Use `--force` only when you intend to overwrite those generated files.
+By default, the command generates files for Codex and Claude Code. It fails if an existing destination file has different contents. Use `--force` only when you intend to overwrite those generated files.
 
 ```bash
 uv run dev-agent-kit --target-dir /path/to/repository --force
 ```
 
-Use `--disable-copilot`, `--disable-codex`, or `--disable-claude-code` to disable an individual target. `AGENTS.md` and `.agents/instructions/*.md` are always generated. When any tool is enabled, the kit also generates `.agents/skills/` and `.agents/agents/`. The command does not generate `.github/copilot-instructions.md` or `.github/skills/`.
+Use `--disable-codex` or `--disable-claude-code` to disable an individual target. `AGENTS.md` and `.agents/instructions/*.md` are always generated. When any tool is enabled, the kit also generates `.agents/skills/` and `.agents/agents/`.
 
 ### 3.2 Start the Dev Container
 

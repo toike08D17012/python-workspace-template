@@ -39,13 +39,13 @@ Python プロジェクト向けのテンプレートリポジトリです。Dev 
 uv run dev-agent-kit --target-dir /path/to/repository
 ```
 
-既定では GitHub Copilot、Codex、Claude Code 向けのファイルを生成します。既存の出力先に異なる内容のファイルがある場合は失敗するため、上書きが必要な場合だけ `--force` を指定してください。
+既定では Codex と Claude Code 向けのファイルを生成します。既存の出力先に異なる内容のファイルがある場合は失敗するため、上書きが必要な場合だけ `--force` を指定してください。
 
 ```bash
 uv run dev-agent-kit --target-dir /path/to/repository --force
 ```
 
-`--disable-copilot`、`--disable-codex`、`--disable-claude-code` で各出力先を無効にできます。`AGENTS.md` と `.agents/instructions/*.md` は常に生成され、いずれかのツールが有効なら `.agents/skills/` と `.agents/agents/` も生成されます。`.github/copilot-instructions.md` と `.github/skills/` は生成しません。
+`--disable-codex`、`--disable-claude-code` で各出力先を無効にできます。`AGENTS.md` と `.agents/instructions/*.md` は常に生成され、いずれかのツールが有効なら `.agents/skills/` と `.agents/agents/` も生成されます。
 
 ### 3.2 Dev Container の起動
 
