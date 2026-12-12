@@ -116,6 +116,8 @@ FROM nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04
 
 独立した調査が役立つ場合は `repository-investigator` に、重要な変更や計画の独立レビューには `code-reviewer` に委譲できます。どちらも読み取り専用です。調査結果の取りまとめと修正は、作業を依頼されたエージェントが担当します。
 
+重要な設計判断や高リスクな変更では、`external-reviewer` で別の Coding Agent にレビューを依頼できます（Claude Code からは Codex、Codex からは Claude Code）。`scripts/coding-agents/cross-review.sh` が相手の CLI を読み取り専用の指示で起動し、結果を一時ディレクトリに保存します。利用には両方の CLI のインストールとログインが必要です。Codex から Claude Code を起動するためのネットワークと `~/.claude` への書き込み許可は `.codex/config.toml` で設定しています。
+
 ## 8. 主なディレクトリ
 
 | パス | 用途 |
@@ -126,6 +128,7 @@ FROM nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04
 | `.agents/agents/` | Subagent 定義の正本（`.claude/agents` はシンボリックリンク、`.codex/agents/*.toml` は `scripts/coding-agents/generate_codex_agents.py` で生成し pre-commit で差分を検査） |
 | `.devcontainer/` | VS Code Dev Container 設定 |
 | `docker/` | Dockerfile、Compose、実行ラッパー |
+| `scripts/coding-agents/` | Codex 用 Subagent の生成、Cross-agent Review のラッパーとプロンプト |
 | `scripts/pre-commit/` | 品質チェック用ラッパー |
 | `src/` | Python ソースコード |
 | `tests/` | テストコード |
