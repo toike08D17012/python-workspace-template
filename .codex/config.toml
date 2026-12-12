@@ -1,0 +1,6 @@
+# Allow the cross-agent review wrapper (scripts/coding-agents/cross-review.sh)
+# to run Claude Code from the workspace-write sandbox: Claude needs network
+# access to its API and write access to ~/.claude (credentials refresh).
+[sandbox_workspace_write]
+network_access = true
+writable_roots = ["~/.claude"]
