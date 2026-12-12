@@ -12,7 +12,7 @@
     "shutdownAction": "stopCompose",
     "remoteUser": "kujira",
     "updateRemoteUserUID": true,
-    "postCreateCommand": "uv sync --frozen",
+    "postCreateCommand": "uv sync --frozen && bash .devcontainer/install-coding-agents.sh",
     "features": {
         "ghcr.io/devcontainers/features/common-utils:2": {
             "installZsh": true,
