@@ -19,6 +19,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_DIR = REPO_ROOT / ".agents" / "agents"
 CODEX_DIR = REPO_ROOT / ".codex" / "agents"
 
+# The shared definition targets Codex as the reviewer for Claude Code;
+# the generated Codex agent must target Claude Code instead.
+EXTERNAL_REVIEWER_SOURCE = "external-reviewer.md"
+EXTERNAL_REVIEWER_FROM = "--reviewer codex"
+EXTERNAL_REVIEWER_TO = "--reviewer claude"
+
 
 def parse_agent(path: Path) -> tuple[dict[str, str], str]:
     """Split a shared agent file into scalar frontmatter fields and the body.
@@ -44,8 +50,18 @@ def parse_agent(path: Path) -> tuple[dict[str, str], str]:
     return fields, text[end + len("\n---\n") :]
 
 
+def swap_external_reviewer(body: str, path: Path) -> str:
+    """Point the Codex external reviewer at Claude Code instead of Codex."""
+    count = body.count(EXTERNAL_REVIEWER_FROM)
+    if count != 1:
+        raise ValueError(f"{path}: expected exactly one '{EXTERNAL_REVIEWER_FROM}', found {count}")
+    return body.replace(EXTERNAL_REVIEWER_FROM, EXTERNAL_REVIEWER_TO)
+
+
 def render_codex(fields: dict[str, str], body: str, path: Path) -> str:
     """Render a Codex agent TOML document."""
+    if path.name == EXTERNAL_REVIEWER_SOURCE:
+        body = swap_external_reviewer(body, path)
     if "'''" in body:
         raise ValueError(f"{path}: body must not contain ''' (TOML literal string delimiter)")
     # JSON string escaping is a valid subset of TOML basic string escaping.

@@ -1,0 +1,7 @@
+{
+    "permissions": {
+        "allow": [
+            "Bash(scripts/coding-agents/cross-review.sh:*)"
+        ]
+    }
+}
