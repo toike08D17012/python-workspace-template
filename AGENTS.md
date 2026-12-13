@@ -74,6 +74,17 @@ for a necessary decision. Continue autonomously once it is resolved.
 Use `implementation-plan` when the plan is a deliverable or a substantial
 change needs an executable handoff plan.
 
+### Subagent Delegation
+
+- Delegate non-trivial research, implementation, review, and verification by default. Handle localized, low-risk work directly when delegation adds little value. Use a single subagent when keeping detailed exploration, trial and error, or logs out of the main context is valuable.
+- The main agent owns user communication, requirements, design decisions, approvals, integration, and final correctness. Each subagent works within the assigned scope and escalates material decisions to the main agent.
+- Reuse repository roles and skills where they fit. Use native general-purpose subagents for implementation and verification when a specialized role is unnecessary.
+- Give each subagent the objective, relevant requirements and decisions, scope and permitted edits, applicable rules and skills, expected output, and completion criteria. Pass only the context needed for the task. Request concise findings or changes with evidence, checks and outcomes, gaps, and decisions to escalate. Reuse the returned evidence in later stages.
+- Run independent tasks in parallel, with up to three active subagents by default. Define non-overlapping ownership before parallel edits and check semantic dependencies and shared resources. Protect existing changes. Use a separate worktree or run sequentially when shared edits cannot be coordinated safely. Limit resource-intensive checks separately.
+- Keep native delegation one level deep. The existing `external-reviewer` may invoke the cross-review wrapper once per assigned review. Review-only sessions must follow their review prompt without spawning agents or invoking another cross-review.
+- If delegation is unavailable, proceed directly where feasible. Report any missing independent review or other material gap.
+- Apply the existing planning, approval, and review requirements when delegating. Verify the integrated changes and rerun affected checks after fixes.
+
 ## 7. Validation
 
 Use `verify-changes` after edits and for explicit validation requests.

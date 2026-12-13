@@ -114,7 +114,11 @@ For a typical implementation request, investigate, plan, implement, and verify i
 
 When the request is limited to research, planning, or review, return the requested findings or plan. Share plans in the conversation by default and save them when requested or needed for handoff. Start with checks directly related to the change and expand coverage for changes that affect shared APIs, CI, or other broad surfaces.
 
-Use `repository-investigator` for a bounded independent investigation and `code-reviewer` for independent review of a consequential change or plan. Both roles are read-only. The main agent synthesizes findings and applies authorized fixes.
+Delegate non-trivial research, implementation, review, and verification to subagents by default. See [AGENTS.md](AGENTS.md#subagent-delegation) for delegation criteria and the main agent's responsibilities.
+
+When a supported Codex version loads the [project configuration](.codex/config.toml), it limits concurrent open subagents to three and delegation depth to one level. [Codex configuration schema](https://github.com/openai/codex/blob/main/codex-rs/core/config.schema.json)
+
+The Claude Code [project settings](.claude/settings.json) configure a concurrency limit of three for Agent tool launches (v2.1.217 or later). Exceptions include resumed agents and ultracode. The shared instructions govern nested delegation. [Claude Code subagent limits](https://code.claude.com/docs/en/sub-agents#concurrent-subagent-limit)
 
 For important design decisions or high-risk changes, `external-reviewer` requests a review from the other coding agent (Codex from Claude Code, Claude Code from Codex). `scripts/coding-agents/cross-review.sh` launches the other CLI with review-only instructions and saves the result in a temporary directory. Both CLIs must be installed and logged in. `.codex/config.toml` grants the network access and `~/.claude` write access that Codex needs to launch Claude Code.
 
